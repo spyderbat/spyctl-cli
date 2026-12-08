@@ -530,7 +530,7 @@ class TestGetResources(unittest.TestCase):
         mock_get_current_context,
         mock_search_full_json,
     ):
-        mock_agent_data = [mock_data["Agent"]]
+        mock_agent_data = [{**mock_data["Agent"], "archived": False}]
         mock_source_data = mock_data["Source"]
         mock_query = 'kind="Agent"'
 
@@ -548,7 +548,9 @@ class TestGetResources(unittest.TestCase):
 
         captured_output = io.StringIO()
         with contextlib.redirect_stdout(captured_output):
-            handle_get_agents(name_or_id=None, output="default", st=None, et=None)
+            handle_get_agents(
+                name_or_id=None, output="default", st=None, et=None, archived=False
+            )
 
         output = captured_output.getvalue().strip()
         lines = output.split("\n")

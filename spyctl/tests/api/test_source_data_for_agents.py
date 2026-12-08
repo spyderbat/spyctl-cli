@@ -10,6 +10,7 @@ def test_get_sources_data_for_agents(mocker):
     mock_agents_response = [
         {
             "muid": "mach:xxxxx",
+            "id": "agent:123",
             "uid": "agent:123",
             "description": "Test Machine",
             "runtime_details": {"src_uid": "mach:xxxxx"},
@@ -19,6 +20,8 @@ def test_get_sources_data_for_agents(mocker):
     mock_response = [
         {
             "uid": "mach:xxxxx",
+            "agent_uid": "123",
+            "archived": False,
             "runtime_description": "integration-Node",
             "last_data": "2025-04-15T11:03:10Z",
             "runtime_details": {
