@@ -1,5 +1,5 @@
 #!/bin/bash
-RUFF="ruff@0.17.6"
+RUFF="ruff@0.15.22"
 
 if [ "$1" = "--check" ]; then
     uvx "$RUFF" check --select I
