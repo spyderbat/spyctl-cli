@@ -9,8 +9,8 @@
 project = "Spyctl"
 copyright = "2023, SPYDERBAT, Inc., All Rights Reserved"
 author = "Spyderbat"
-release = "0.24"
-version = "0.24.2"
+release = "0.25"
+version = "0.25.0"
 
 
 # -- General configuration ---------------------------------------------------
