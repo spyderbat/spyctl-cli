@@ -235,7 +235,7 @@ def test_list_agent_archives_walks_all_pages() -> None:
 
     assert [r["name"] for r in results] == ["p1", "p2"]
     assert captured[0].get("continuation_token") is None
-    assert captured[1]["continuation_token"] == "tok"
+    assert captured[1]["continuation_token"] == "tok"  # noqa: S105
     assert captured[1]["source_uid"] == ["mach:a"]
 
 
