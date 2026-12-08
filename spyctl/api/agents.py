@@ -50,8 +50,11 @@ def get_sources_data_for_agents(
                 ),
                 "last_data": source["last_data"],
             }
+    # One row per agent on a machine, so archived is read per agent, not per muid.
+    archived_ids = {f"agent:{s['agent_uid']}" for s in sources if s["archived"]}
     for agent in agents:
         agent["name"] = rv.get(agent["muid"], {}).get("name")
+        agent["archived"] = agent["id"] in archived_ids
     return agents, rv
 
 
