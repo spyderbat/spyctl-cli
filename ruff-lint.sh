@@ -1,10 +1,11 @@
 #!/bin/bash
+RUFF="ruff@0.15.22"
 
 if [ "$1" = "--check" ]; then
-    uvx ruff check
+    uvx "$RUFF" check
 elif [ "$1" = "--summary" ]; then
-    uvx ruff check --statistics
+    uvx "$RUFF" check --statistics
 else
-    uvx ruff check --fix
+    uvx "$RUFF" check --fix
 fi
 exit

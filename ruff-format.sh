@@ -1,10 +1,11 @@
 #!/bin/bash
+RUFF="ruff@0.15.22"
 
 if [ "$1" = "--check" ]; then
-    uvx ruff check --select I
-    uvx ruff format --check
+    uvx "$RUFF" check --select I
+    uvx "$RUFF" format --check
 else
-    uvx ruff check --select I --fix
-    uvx ruff format
+    uvx "$RUFF" check --select I --fix
+    uvx "$RUFF" format
 fi
 exit
