@@ -21,7 +21,7 @@ from spyctl.filter_resource import filter_obj
     is_flag=True,
     help="Show only archived agents. Archived agents are hidden by default.",
 )
-def get_agents(name_or_id, output, st, et, archived, **filters):
+def get_agents(name_or_id, output, st, et, archived: bool, **filters):
     """Get agents by name or id."""
     exact = filters.pop("exact")
     get_lib.output_time_log(lib.AGENT_RESOURCE.name_plural, st, et)
@@ -30,7 +30,7 @@ def get_agents(name_or_id, output, st, et, archived, **filters):
     handle_get_agents(name_or_id, output, st, et, archived, **filters)
 
 
-def handle_get_agents(name_or_id, output, st, et, archived, **filters):
+def handle_get_agents(name_or_id, output, st, et, archived: bool, **filters):
     """Output agents by name or id."""
     ctx = cfg.get_current_context()
     query = lib.query_builder("model_agent", None, **filters)
